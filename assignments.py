@@ -69,7 +69,7 @@ def install(app,member,gate):
     def assign(ref,token):
         if not secrets.compare_digest(signature(ref).encode(),token.encode()):abort(404)
         if not member():return gate()
-        if member() not in ('Kamal Sir','Uday Sir'):abort(403)
+        if member() not in ('Developer','Kamal Sir','Uday Sir'):abort(403)
         origin='http://localhost' if app.testing else 'https://new-tenders.onrender.com'
         if request.method=='POST' and request.headers.get('Origin')!=origin:abort(403)
         with db() as (run,lock):
