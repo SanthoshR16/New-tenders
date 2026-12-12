@@ -37,7 +37,7 @@ def install(app,member,gate):
     @app.after_request
     def privacy(response):
         if request.path.startswith('/assign/'):
-            response.headers.update({'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'})
+            response.headers.update({'Cache-Control':'no-store','Referrer-Policy':'strict-origin','X-Frame-Options':'DENY','X-Robots-Tag':'noindex, nofollow','X-Content-Type-Options':'nosniff'})
         return response
 
     @app.post('/assign/sync')
