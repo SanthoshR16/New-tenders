@@ -482,6 +482,8 @@ def auth_gate_response():
 
 _configure_session_secret()
 init_db()
+from assignments import install
+install(app, _current_member, auth_gate_response)
 
 TENDER_CATALOG = {
     "IND2708": {
